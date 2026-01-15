@@ -1,10 +1,12 @@
 # Ralph Wiggum Modal
 
-Autonomous coding agent that works on GitHub issues while you sleep.
+An on-call autonomous coding agent that you can spin up from anywhere.
 
-```
-"I'm helping!" - Ralph Wiggum
-```
+## Why This Exists
+
+Basically, I got really caugth up in how simple the Ralph Wiggum loop is, and how it keeps trying until things work, with a clear and simple iteration constraint. After reading Matt Pocock's writeup (https://www.aihero.dev/getting-started-with-ralph) and Geoffrey Huntley's article that sparked the whole idea (https://ghuntley.com/ralph/), I realized I wanted to access this from more place than just my desk.
+
+I wanted something that I could spin while in the bed, or while I'm on the go and an idea pops into my head, so that led to this project: a portable Ralph loop I can kick off from anywhere, and all it needs it the Github repo and the issue number that it needs to work on.
 
 ## Quick Start (for terminal users)
 
