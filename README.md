@@ -6,7 +6,7 @@ Autonomous coding agent that works on GitHub issues while you sleep.
 "I'm helping!" - Ralph Wiggum
 ```
 
-## Quick Start
+## Quick Start (for terminal users)
 
 ```bash
 # 0. Create a Modal account
@@ -96,6 +96,12 @@ modal run ralph_runner.py --repo myorg/myapp --issue 42 --max-attempts-per-task 
 modal run ralph_runner.py --repo myorg/myapp --issue 42 --branch feature/my-feature
 
 ```
+
+## Modal run vs deploy
+
+- `modal run` executes a one-off job and exits when the run completes.
+- `modal deploy` publishes a long-lived app (e.g., the `/sms` webhook) that stays available until you undeploy it.
+- More details: https://modal.com/docs/guide/apps
 
 ## How It Works
 
