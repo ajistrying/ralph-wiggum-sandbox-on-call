@@ -1,0 +1,17 @@
+# Ralph Wiggum Modal - Python Dependencies
+
+# Modal SDK for sandbox management
+modal>=0.64.0
+
+# Data validation
+pydantic>=2.0.0
+
+# Webhook + SMS
+fastapi>=0.110.0
+python-multipart>=0.0.9
+twilio>=9.0.0
+
+# Development dependencies (optional)
+# pytest>=7.0.0
+# black>=23.0.0
+# mypy>=1.0.0
