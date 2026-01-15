@@ -52,6 +52,12 @@ Message format:
 owner/repo #123
 ```
 
+## What You Need to Provide
+
+- GitHub token with `repo` scope (or equivalent access) for the target repository.
+- If using SMS: Twilio sender number and credentials (from the Twilio console).
+- A repo where you’re okay with Ralph pushing a branch.
+
 ## What It Does
 
 1. Spins up an isolated Modal sandbox
@@ -97,11 +103,23 @@ modal run ralph_runner.py --repo myorg/myapp --issue 42 --branch feature/my-feat
 
 ```
 
+## Results and Output
+
+- Ralph pushes a branch (default `ralph/issue-{n}`) if there are commits.
+- No PR is opened automatically.
+- The final report includes task status counts and recent git log.
+
 ## Modal run vs deploy
 
 - `modal run` executes a one-off job and exits when the run completes.
 - `modal deploy` publishes a long-lived app (e.g., the `/sms` webhook) that stays available until you undeploy it.
 - More details: https://modal.com/docs/guide/apps
+
+## Costs
+
+- Modal: https://modal.com/pricing
+- Anthropic (Claude Code): https://www.anthropic.com/pricing
+- Twilio (SMS, if enabled): https://www.twilio.com/pricing
 
 ## How It Works
 
