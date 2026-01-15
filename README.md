@@ -1,0 +1,116 @@
+# Ralph Wiggum Modal
+
+Autonomous coding agent that works on GitHub issues while you sleep.
+
+```
+"I'm helping!" - Ralph Wiggum
+```
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Configure Modal
+modal token new
+
+# 3. Set up secrets (GitHub token + Anthropic key)
+python setup_secrets.py
+
+# 4. Run on an issue
+modal run ralph_runner.py --repo owner/repo --issue 123
+```
+
+## SMS Webhook (Optional)
+
+You can text a Twilio number to dispatch Ralph runs.
+
+1. Configure Twilio credentials in `setup_secrets.py`
+2. Deploy the webhook:
+
+```bash
+modal deploy ralph_runner.py
+```
+
+3. Point your Twilio SMS webhook to:
+
+```
+https://<your-modal-app-url>/sms
+```
+
+Message format:
+
+```
+owner/repo #123
+```
+
+## What It Does
+
+1. Spins up an isolated Modal sandbox
+2. Clones your GitHub repository
+3. Fetches the specified issue
+4. Breaks it into discrete tasks (`TASKS.json`)
+5. Loops through tasks with Claude until done
+6. Commits changes and returns a report
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `ralph_runner.py` | Main implementation (Claude Code CLI) + SMS webhook |
+| `setup_secrets.py` | Configure Modal secrets |
+| `DOCUMENTATION.md` | Full documentation |
+| `prompts/CLAUDE.md` | Instructions for Claude in sandbox |
+| `scripts/monitor.py` | Monitor running sandboxes |
+| `scripts/test_local.py` | Test setup locally |
+
+## Requirements
+
+- Python 3.10+
+- [Modal account](https://modal.com)
+- GitHub Personal Access Token
+- Anthropic API Key
+- Twilio account (optional, for SMS webhook)
+
+## Usage
+
+```bash
+# Basic
+modal run ralph_runner.py --repo myorg/myapp --issue 42
+
+# Extended run (more iterations)
+modal run ralph_runner.py --repo myorg/myapp --issue 42 --max-iterations 100
+
+# Limit attempts per task before review-needed
+modal run ralph_runner.py --repo myorg/myapp --issue 42 --max-attempts-per-task 5
+
+# Custom branch
+modal run ralph_runner.py --repo myorg/myapp --issue 42 --branch feature/my-feature
+
+```
+
+## How It Works
+
+```
+┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│  Fetch Issue │ ──► │ Break into   │ ──► │   Loop:      │
+│  from GitHub │     │   Tasks      │     │  Work on     │
+└──────────────┘     └──────────────┘     │  next task   │
+                                          │  until done  │
+                                          └──────────────┘
+```
+
+## Security & Trust
+
+- Use Modal secrets for all tokens; never commit credentials.
+- Sandbox runs untrusted code; treat outputs as untrusted and review diffs.
+- If you enable SMS, set `RALPH_ALLOWED_SENDERS` and `RALPH_ALLOWED_REPOS`.
+- Keep iteration/attempt caps tight to control cost and blast radius.
+
+See [DOCUMENTATION.md](./DOCUMENTATION.md) for full details.
+
+## License
+
+MIT
+# ralph-wiggum-sandbox-on-call
