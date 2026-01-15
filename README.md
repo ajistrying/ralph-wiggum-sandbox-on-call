@@ -9,11 +9,17 @@ Autonomous coding agent that works on GitHub issues while you sleep.
 ## Quick Start
 
 ```bash
+# 0. Create a Modal account
+# https://modal.com
+
 # 1. Install dependencies
 pip install -r requirements.txt
 
 # 2. Configure Modal
-modal token new
+pip install modal
+modal setup
+# If modal setup fails:
+# python -m modal setup
 
 # 3. Set up secrets (GitHub token + Anthropic key)
 python setup_secrets.py
@@ -22,10 +28,11 @@ python setup_secrets.py
 modal run ralph_runner.py --repo owner/repo --issue 123
 ```
 
-## SMS Webhook (Optional)
+## SMS Webhook (Optional) (Still under development, but mostly working)
 
-You can text a Twilio number to dispatch Ralph runs.
+Want to send Ralph on a mission while you're out and about? Use Twilio SMS to send a command to Ralph.
 
+0. Create a Twilio account: https://www.twilio.com
 1. Configure Twilio credentials in `setup_secrets.py`
 2. Deploy the webhook:
 
